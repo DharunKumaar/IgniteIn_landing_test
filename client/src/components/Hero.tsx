@@ -1,7 +1,29 @@
 import { Button } from "@/components/ui/button";
 import heroImage from "@assets/generated_images/Futuristic_tech_hero_background_538ff3c8.png";
+import { useEffect, useState } from "react";
 
 export default function Hero() {
+  const [showText, setShowText] = useState(false);
+  const [pulseIntensity, setPulseIntensity] = useState(1);
+
+  useEffect(() => {
+    // Trigger text animation on mount
+    const timer = setTimeout(() => setShowText(true), 500);
+    
+    // Gradient pulse effect on scroll
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const intensity = 1 + (scrollY * 0.0003); // Subtle intensity change
+      setPulseIntensity(Math.min(intensity, 1.3));
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
   return (
     <section id="home" className="min-h-screen relative flex items-center justify-center overflow-hidden">
       {/* Background Image with Overlay */}
@@ -25,11 +47,50 @@ export default function Hero() {
       {/* Content */}
       <div className="relative z-10 text-center max-w-4xl mx-auto px-4">
         <h1 className="text-5xl md:text-7xl font-bold mb-6">
-          <span className="bg-gradient-to-r from-primary to-chart-1 bg-clip-text text-transparent">
-            IgniteIn
+          <span 
+            className={`bg-gradient-to-r from-primary to-chart-1 bg-clip-text text-transparent transition-all duration-1000 ${
+              showText ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ 
+              filter: `brightness(${pulseIntensity})`,
+              animationDelay: '0ms'
+            }}
+          >
+            {"IgniteIn".split('').map((letter, index) => (
+              <span
+                key={index}
+                className={`inline-block transition-opacity duration-300`}
+                style={{
+                  animationDelay: `${index * 100}ms`,
+                  opacity: showText ? 1 : 0,
+                  transitionDelay: `${index * 100}ms`
+                }}
+              >
+                {letter}
+              </span>
+            ))}
           </span>
           <br />
-          <span className="text-foreground">Innovations</span>
+          <span 
+            className={`text-foreground transition-opacity duration-1000 ${
+              showText ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ transitionDelay: '800ms' }}
+          >
+            {"Innovations".split('').map((letter, index) => (
+              <span
+                key={index}
+                className={`inline-block transition-opacity duration-300`}
+                style={{
+                  animationDelay: `${(index + 8) * 100}ms`,
+                  opacity: showText ? 1 : 0,
+                  transitionDelay: `${800 + index * 100}ms`
+                }}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
         </h1>
         
         <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -40,7 +101,7 @@ export default function Hero() {
           <Button 
             size="lg"
             data-testid="button-discover-more"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg"
+            className="px-8 py-3 text-lg"
           >
             Discover More
           </Button>
@@ -48,7 +109,7 @@ export default function Hero() {
             size="lg"
             variant="outline"
             data-testid="button-learn-more"
-            className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 text-lg"
+            className="border-primary text-primary px-8 py-3 text-lg"
           >
             Learn More
           </Button>

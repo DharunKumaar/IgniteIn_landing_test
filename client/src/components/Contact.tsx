@@ -54,6 +54,7 @@ export default function Contact() {
                       placeholder="Your Name"
                       value={formData.name}
                       onChange={handleChange}
+                      className="focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
                       required
                     />
                   </div>
@@ -65,6 +66,7 @@ export default function Contact() {
                       placeholder="Your Email"
                       value={formData.email}
                       onChange={handleChange}
+                      className="focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
                       required
                     />
                   </div>
@@ -76,6 +78,7 @@ export default function Contact() {
                       rows={5}
                       value={formData.message}
                       onChange={handleChange}
+                      className="focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
                       required
                     />
                   </div>
