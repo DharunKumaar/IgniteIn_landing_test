@@ -9,14 +9,17 @@ export default function Hero() {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/70 to-background/90" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/40" />
       
       {/* Floating Elements */}
       <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-16 h-16 rounded-full border-2 border-primary/30 animate-pulse" />
-        <div className="absolute top-40 right-20 w-8 h-8 bg-chart-1/20 rotate-45" />
-        <div className="absolute bottom-32 left-20 w-12 h-12 border-2 border-chart-1/40 rotate-12" />
-        <div className="absolute bottom-20 right-10 w-20 h-20 rounded-full border border-primary/20" />
+        <div className="absolute top-20 left-10 w-16 h-16 rounded-full border-2 border-primary/50 animate-pulse shadow-lg shadow-primary/20" />
+        <div className="absolute top-40 right-20 w-8 h-8 bg-chart-1/30 rotate-45 shadow-lg shadow-chart-1/20" />
+        <div className="absolute bottom-32 left-20 w-12 h-12 border-2 border-chart-1/60 rotate-12 shadow-lg shadow-chart-1/20" />
+        <div className="absolute bottom-20 right-10 w-20 h-20 rounded-full border border-primary/40 shadow-lg shadow-primary/20" />
+        <div className="absolute top-32 right-32 w-6 h-6 bg-primary/40 rounded-full animate-pulse" />
+        <div className="absolute bottom-40 left-32 w-10 h-10 border border-chart-1/50 rotate-45" />
       </div>
 
       {/* Content */}
